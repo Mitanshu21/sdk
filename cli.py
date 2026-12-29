@@ -437,7 +437,7 @@ def dataset_files(dataset: Path, task: str | None) -> tuple[str, Path | None, di
     for directory in directories:
         if not directory.is_dir() or any(part.startswith(".") for part in directory.relative_to(root).parts):
             continue
-        for current, dirs, names in os.walk(directory):
+        for current, dirs, names in os.walk(directory, followlinks=True):  # as ImageFolder and YOLO do
             dirs[:] = [d for d in dirs if not d.startswith(".")]
             for name in names:
                 if (
